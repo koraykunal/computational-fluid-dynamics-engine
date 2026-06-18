@@ -1,0 +1,42 @@
+import numpy as np
+from matplotlib import pyplot as plt
+
+from boundary.conditions import Periodic
+from core.domain import Grid
+from equations.burgers import BurgersEquation
+from schemes.upwind import UpwindScheme
+
+nx = 200
+nt = 2000
+nu = 0.01
+grid = Grid(x_start=0.0, x_end=2.0, t_end=2.0, nx=nx, nt=nt, periodic=True)
+
+eq = BurgersEquation(nu=nu)
+bc = Periodic()
+scheme = UpwindScheme()
+
+u = np.zeros(grid.nx + 2)
+u[1:-1] = np.where((grid.x >= 0.5) & (grid.x <= 1.5), 1.0, 0.0)
+
+plt.ion()
+fig, ax = plt.subplots()
+line, = ax.plot(grid.x, u[1:-1])
+ax.set_ylim(-0.3, 1.3)
+ax.set_xlabel("x")
+ax.set_ylabel("u")
+
+update_every = 10
+for n in range(nt):
+    t = (n + 1) * grid.dt
+
+    bc.apply(u, grid, t=t)
+    u = scheme.step(u=u, equation=eq, grid=grid, t=t)
+    bc.apply(u, grid, t=t)
+
+    if n % update_every == 0:
+        line.set_ydata(u[1:-1])
+        ax.set_title(f"Burgers Simulation  t = {t:.3f}")
+        plt.pause(0.001)
+
+plt.ioff()
+plt.show()

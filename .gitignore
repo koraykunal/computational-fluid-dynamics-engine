@@ -1,0 +1,75 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging and build artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Test and coverage output
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# Generated CFD outputs and local experiment artifacts
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.avi
+*.mov
+*.csv
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.parquet
+reports/
+outputs/
+results/
+runs/
+artifacts/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local AI/assistant workspaces and generated planning docs
+.superpowers/
+.codex/
+.agents/
+docs/superpowers/
+docs/ai/
+docs/assistant/
+ai-notes/
+assistant-notes/
+*_ai_notes.md
+*_assistant_notes.md
